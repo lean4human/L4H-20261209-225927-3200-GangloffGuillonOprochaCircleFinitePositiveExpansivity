@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-225927-3200-GangloffGuillonOprochaCircleFinitePositiveExpansivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 1$, does there exist a continuous self-map $f$ of the circle that is positively $(n+1)$-expansive but is not positively $n$-expansive?",
+          "title": "Gangloff–Guillon–Oprocha Question 3.1 on finite positive expansivity of circle maps",
+          "value": "The question asks whether the circle supports a strict hierarchy of finite forward Bowen-set bounds, as the bound varies over the positive integers."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，圆周上是否都存在一个具有正向 $(n+1)$-扩张性、却不具有正向 $n$-扩张性的连续自映射 $f$？",
+          "title": "Gangloff–Guillon–Oprocha 问题 3.1（圆周上的有限正向扩张性）",
+          "value": "此题考察正向 Bowen 集的有限基数上界在圆周上能否随正整数上界的变化形成严格层级。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Silvère Gangloff",
+          "Pierre Guillon",
+          "Piotr Oprocha"
+        ],
+        "locator": "§3, Question 3.1, printed p. 7 (PDF p. 7). The authors ask for a strict positive expansivity level for every n ≥ 1 and explicitly leave the question open.",
+        "path": "README.md",
+        "prior_credit": "Gangloff, Guillon and Oprocha posed Question 3.1 and proved the interval obstruction in Theorem 3.8. TrureTuring's pinned circle theorem implies that positive (n+1)-expansivity on the whole circle forces positive 1-expansivity. Hence it forces positive n-expansivity for every n ≥ 1, ruling out every strict level in Question 3.1.",
+        "revision": "62fa6fca08a1c4b718060e96524955367b5fd3f5",
+        "sha256": "c0480e923200f4bead2635db99d946bcd2cc5582c282db6fe7c66964cc530365"
+      },
+      "state": "preparing",
+      "target_digest": "5a3ca0b9e47d3bab481601e6b5534443a0c9ca83d2a661150d4a219193fc994c"
+    }
+  }
 }
