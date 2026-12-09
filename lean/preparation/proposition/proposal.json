@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The domain is the whole circle $\\mathbb T=\\mathbb R/\\mathbb Z$ with its usual quotient metric $d$. For a continuous self-map $f:\\mathbb T\\to\\mathbb T$ and a radius $\\varepsilon>0$, define the forward Bowen set at $x$ by",
+      "id": "continuous-circle-self-map",
+      "lean_fragment": "∃ f : AddCircle (1 : ℝ) → AddCircle (1 : ℝ),\n      Continuous f",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$B^+_{\\varepsilon}(x)=\\{y\\in\\mathbb T:\\ d(f^t(x),f^t(y))<\\varepsilon\\text{ for every }t\\in\\mathbb Z_{\\ge0}\\}.$$\nHere $f^0$ is the identity.",
+      "id": "strict-forward-bowen-set",
+      "lean_fragment": "{y | ∀ t : ℕ, dist (f^[t] x) (f^[t] y) < ε}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer $k\\ge 1$, the map is positively $k$-expansive if some single radius $\\varepsilon>0$ gives $|B^+_{\\varepsilon}(x)|\\le k$ for every $x\\in\\mathbb T$.",
+      "id": "uniform-finite-bound",
+      "lean_fragment": "∃ ε : ℝ, 0 < ε ∧ ∀ x, (GangloffGuillonOprochaCircle.Bowen f ε x).encard ≤ (n : ℕ∞)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 1$, does there exist a continuous self-map $f$ of the circle that is positively $(n+1)$-expansive but is not positively $n$-expansive?",
+      "id": "strict-level-question",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n →\n    ∃ f : AddCircle (1 : ℝ) → AddCircle (1 : ℝ),\n      Continuous f ∧\n        GangloffGuillonOprochaCircle.PositivelyNExpansive (n + 1) f ∧\n        ¬ GangloffGuillonOprochaCircle.PositivelyNExpansive n f",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-62fa6fca08a1c4b718060e96524955367b5fd3f5",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the affirmative question. It uses a real quotient circle, strict closeness at all natural-number times, and a single scale per expansivity assertion.",
+      "credit": "Silvère Gangloff, Pierre Guillon and Piotr Oprocha pose Question 3.1 on p. 7 of arXiv:2310.17241v1 and prove the interval obstruction in Theorem 3.8. The separate circle implication is credited to TrureTuring at b253d330cf4d798996da941c53ba792e34f46e40.",
+      "motivation": "The question tests whether a continuous map of the circle can realize a strict step between consecutive uniform bounds on its forward Bowen sets at every positive integer level.",
+      "statement": "For every integer $n\\ge 1$, does there exist a continuous self-map $f$ of the circle that is positively $(n+1)$-expansive but is not positively $n$-expansive?",
+      "title": "Gangloff–Guillon–Oprocha Question 3.1 on finite positive expansivity of circle maps"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化原题的肯定命题，以实数商构造圆周，要求所有自然数时刻的距离严格小于半径，并在每次扩张性断言中对所有中心使用同一半径。",
+      "credit": "Silvère Gangloff、Pierre Guillon 与 Piotr Oprocha 在 arXiv:2310.17241v1 第 7 页提出问题 3.1，在定理 3.8 证明区间障碍。独立的圆周蕴含定理归于 TrureTuring 的固定提交 b253d330cf4d798996da941c53ba792e34f46e40。",
+      "motivation": "原题考察每个正整数对应的相邻两个统一基数上界，是否都能在圆周连续自映射的正向 Bowen 集上形成严格层级。",
+      "statement": "对每个整数 $n\\ge 1$，圆周上是否都存在一个具有正向 $(n+1)$-扩张性、却不具有正向 $n$-扩张性的连续自映射 $f$？",
+      "title": "Gangloff–Guillon–Oprocha 问题 3.1（圆周上的有限正向扩张性）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-225927-3200-GangloffGuillonOprochaCircleFinitePositiveExpansivity",
+  "review_scope": {
+    "boundary_cases": "The first level is one. Time zero is included, equality at the radius is excluded by the strict inequality, and an infinite set exceeds every finite bound.",
+    "correspondence": {
+      "conclusion": "The affirmative answer is the universal-existential proposition with the positive clause at level n + 1 and the negative clause at level n conjoined for the same witness.",
+      "correspondence": "The frozen README and the accepted English and Chinese fields agree with §1, §2 and Question 3.1. The target uses AddCircle, natural iteration, extended set cardinality and the same quantifier order and polarity.",
+      "definitions": "The paper’s Wε(x) on p. 1 is the same strict forward set as Bowen. The convention on p. 2 includes zero, and positive n-expansivity is the uniform finite set-size bound.",
+      "hypotheses": "The witness is a continuous self-map, as in the p. 2 definition of a dynamical system, on the entire circle with its standard quotient metric.",
+      "reviewer": "site-review-sgpaq6PjajH3c-yixgkMo1o8L67CZNVvK5KSUSUn9UA",
+      "scope": "The target covers Question 3.1 in the pinned arXiv v1. The scope is continuous self-maps of the full circle. The paper’s proposals about other continua and shifts have their own coordinates.",
+      "source_statement": "Question 3.1 of arXiv:2310.17241v1, §3, p. 7, asks for a positively (n + 1)-expansive circle map failing positive n-expansivity for every integer n ≥ 1."
+    },
+    "dependencies": "Frozen Target.lean imports Mathlib support for AddCircle, Set.encard and iteration. The pinned TrureTuring circle theorem is used by the separate Solution.lean adapter.",
+    "domains": "The circle is R/Z with the quotient metric. Levels are positive integers represented by guarded naturals, times are naturals including zero, radii are positive reals, and centers range over all circle points.",
+    "nonvacuity": "The circle is nonempty and the center belongs to its own Bowen set at any positive radius. The source gives expanding power maps as examples of ordinary positive expansivity.",
+    "preparer": "site-publication-62fa6fca08a1c4b718060e96524955367b5fd3f5",
+    "reviewer": "site-review-sgpaq6PjajH3c-yixgkMo1o8L67CZNVvK5KSUSUn9UA",
+    "source_sha256": "c0480e923200f4bead2635db99d946bcd2cc5582c282db6fe7c66964cc530365",
+    "target_digest": "5a3ca0b9e47d3bab481601e6b5534443a0c9ca83d2a661150d4a219193fc994c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Silvère Gangloff",
+      "Pierre Guillon",
+      "Piotr Oprocha"
+    ],
+    "locator": "§3, Question 3.1, printed p. 7 (PDF p. 7). The authors ask for a strict positive expansivity level for every n ≥ 1 and explicitly leave the question open.",
+    "path": "README.md",
+    "prior_credit": "Gangloff, Guillon and Oprocha posed Question 3.1 and proved the interval obstruction in Theorem 3.8. TrureTuring's pinned circle theorem implies that positive (n+1)-expansivity on the whole circle forces positive 1-expansivity. Hence it forces positive n-expansivity for every n ≥ 1, ruling out every strict level in Question 3.1.",
+    "revision": "62fa6fca08a1c4b718060e96524955367b5fd3f5",
+    "sha256": "c0480e923200f4bead2635db99d946bcd2cc5582c282db6fe7c66964cc530365"
+  },
+  "source_digest": "c0480e923200f4bead2635db99d946bcd2cc5582c282db6fe7c66964cc530365",
+  "sources": {
+    "README.md": {
+      "sha256": "c0480e923200f4bead2635db99d946bcd2cc5582c282db6fe7c66964cc530365"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Normed.Group.AddCircle\nimport Mathlib.Data.Set.Card\nimport Mathlib.Logic.Function.Iterate\n\nopen Function\n\n/-- The strict forward Bowen set, with all natural-number times including zero. -/\ndef GangloffGuillonOprochaCircle.Bowen\n    (f : AddCircle (1 : ℝ) → AddCircle (1 : ℝ)) (ε : ℝ)\n    (x : AddCircle (1 : ℝ)) : Set (AddCircle (1 : ℝ)) :=\n  {y | ∀ t : ℕ, dist (f^[t] x) (f^[t] y) < ε}\n\n/-- Positive n-expansivity uses a single radius for every point of the circle. -/\ndef GangloffGuillonOprochaCircle.PositivelyNExpansive\n    (n : ℕ) (f : AddCircle (1 : ℝ) → AddCircle (1 : ℝ)) : Prop :=\n  ∃ ε : ℝ, 0 < ε ∧ ∀ x, (GangloffGuillonOprochaCircle.Bowen f ε x).encard ≤ (n : ℕ∞)\n\n/-- Gangloff, Guillon and Oprocha, arXiv:2310.17241v1, Question 3.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    ∃ f : AddCircle (1 : ℝ) → AddCircle (1 : ℝ),\n      Continuous f ∧\n        GangloffGuillonOprochaCircle.PositivelyNExpansive (n + 1) f ∧\n        ¬ GangloffGuillonOprochaCircle.PositivelyNExpansive n f\n",
+    "state": "preparing",
+    "target_digest": "5a3ca0b9e47d3bab481601e6b5534443a0c9ca83d2a661150d4a219193fc994c"
+  },
+  "target_id": "proposition"
+}

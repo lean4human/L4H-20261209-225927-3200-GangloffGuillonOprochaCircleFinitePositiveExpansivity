@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quotient identifies real representatives modulo one, including representatives zero and one of the same circle point.",
+      "clause": "continuous-circle-self-map",
+      "conclusion": "The existential witness must satisfy both expansivity clauses as a continuous self-map of that same circle.",
+      "definitions": "The standard quotient circle R/Z is represented by AddCircle (1 : ℝ), with dist supplied by its quotient metric.",
+      "dependencies": "Mathlib.Analysis.Normed.Group.AddCircle supplies the real additive quotient circle and its metric.",
+      "hypotheses": "Continuous f is a conjunct on the chosen function and matches the definition of a dynamical system on page 2 of the source.",
+      "nonvacuity": "The circle contains the class of zero. The source gives z ↦ z² as an example of a continuous positively expansive circle map.",
+      "quantifiers": "For each positive integer level the target permits a separate choice of a single function with the entire circle as its domain and codomain.",
+      "scope_and_credit": "The original question concerns the whole circle in §3. Question 3.2 separately asks which one-dimensional continua admit such systems.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero uses the identity iterate, so the initial separation is tested. A distance exactly equal to ε fails the strict test.",
+      "clause": "strict-forward-bowen-set",
+      "conclusion": "A point belongs to the Bowen set exactly when all its forward-iterate distances from the corresponding iterates of the center are strictly below ε.",
+      "definitions": "Lean f^[t] denotes the t-fold iterate. The set builder matches the paper’s Wε(x) with X specialized to the circle.",
+      "dependencies": "Mathlib.Logic.Function.Iterate supplies iteration, including the identity at zero. Mathlib’s AddCircle instance supplies the distance.",
+      "hypotheses": "Both x and y are circle points and the formula requires a strict distance bound at every iterate. The use of the set in expansivity requires a positive radius.",
+      "nonvacuity": "For every positive ε, choosing y equal to x gives distance zero at every iterate, so each Bowen set contains its center.",
+      "quantifiers": "Membership requires the distance test for every natural number t for the fixed map, radius, center and candidate point.",
+      "scope_and_credit": "The definition comes from §1 on page 1, with the source convention on page 2 that natural numbers include zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At level one the center always belongs, so the bound forces a singleton. An infinite Bowen set cannot satisfy a finite encard bound.",
+      "clause": "uniform-finite-bound",
+      "conclusion": "The same positive radius bounds the cardinality of the strict forward Bowen set by the chosen level at every circle point.",
+      "definitions": "Set.encard is extended natural cardinality. A bound by the coerced natural level holds exactly when the Bowen set has at most that many points.",
+      "dependencies": "The finite cardinality comparison uses Mathlib.Data.Set.Card and the target’s exact strict forward Bowen set.",
+      "hypotheses": "The existential radius satisfies 0 < ε. The target applies the predicate at n and n + 1 under 1 ≤ n, so both levels are positive.",
+      "nonvacuity": "The center condition applies to a nonempty space, and the paper’s expanding circle maps illustrate that the level-one property can hold.",
+      "quantifiers": "For each fixed map and level a single real ε is chosen before the universal quantifier over all circle centers.",
+      "scope_and_credit": "The uniform radius and cardinality cap follow the §1 definition of positive n-expansiveness on page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first included case is n = 1, comparing positive 2-expansivity with ordinary positive expansivity. The guard excludes zero.",
+      "clause": "strict-level-question",
+      "conclusion": "The affirmative proposition asks for a witness at every positive integer level with positive (n + 1)-expansivity and failure of positive n-expansivity.",
+      "definitions": "Both levels use the same PositivelyNExpansive definition. Negating it at n denies the existence of any positive radius witnessing the bound at level n.",
+      "dependencies": "The proposition uses only the two definitions in the frozen target. The available TrureTuring theorem is a separate dependency of the disproof adapter.",
+      "hypotheses": "The domain is the entire standard circle. The chosen map is continuous and satisfies positive (n + 1)-expansivity with the uniform forward condition.",
+      "nonvacuity": "There are eligible levels and continuous circle maps. At an eligible level the two expansivity clauses require a strict difference in which uniform bounds exist.",
+      "quantifiers": "The target quantifies over each natural n with 1 ≤ n, then asks for a continuous self-map f for that particular n.",
+      "scope_and_credit": "Gangloff, Guillon and Oprocha pose Question 3.1 in arXiv:2310.17241v1 and leave it open there. TrureTuring’s pinned implication supplies the subsequent disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1f44e3c105fbf80bd72bf7785dd22116495c3ced3bbba68cdadf3d7e5a1e8a85",
+  "repository": "lean4human/L4H-20261209-225927-3200-GangloffGuillonOprochaCircleFinitePositiveExpansivity",
+  "reviewer_operation": "site-review-sgpaq6PjajH3c-yixgkMo1o8L67CZNVvK5KSUSUn9UA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 3.1 is reproduced as the affirmative universal-existential proposition under the paper’s definitions. The four clauses cover the full circle and continuity, its strict all-forward-times Bowen sets, one radius with a uniform finite cardinality bound, and the adjacent levels with their stated quantifier order and polarity. The natural-number convention and the level-one case are included. The paper’s interval result and the TrureTuring disproof are credited separately.",
+  "source_digest": "c0480e923200f4bead2635db99d946bcd2cc5582c282db6fe7c66964cc530365",
+  "target_id": "proposition"
+}
