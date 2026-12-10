@@ -24,6 +24,30 @@
           "value": "此题考察正向 Bowen 集的有限基数上界在圆周上能否随正整数上界的变化形成严格层级。"
         }
       },
+      "review": {
+        "boundary_cases": "The first level is one. Time zero is included, equality at the radius is excluded by the strict inequality, and an infinite set exceeds every finite bound.",
+        "correspondence": {
+          "conclusion": "The affirmative answer is the universal-existential proposition with the positive clause at level n + 1 and the negative clause at level n conjoined for the same witness.",
+          "correspondence": "The frozen README and the accepted English and Chinese fields agree with §1, §2 and Question 3.1. The target uses AddCircle, natural iteration, extended set cardinality and the same quantifier order and polarity.",
+          "definitions": "The paper’s Wε(x) on p. 1 is the same strict forward set as Bowen. The convention on p. 2 includes zero, and positive n-expansivity is the uniform finite set-size bound.",
+          "hypotheses": "The witness is a continuous self-map, as in the p. 2 definition of a dynamical system, on the entire circle with its standard quotient metric.",
+          "reviewer": "site-review-sgpaq6PjajH3c-yixgkMo1o8L67CZNVvK5KSUSUn9UA",
+          "scope": "The target covers Question 3.1 in the pinned arXiv v1. The scope is continuous self-maps of the full circle. The paper’s proposals about other continua and shifts have their own coordinates.",
+          "source_statement": "Question 3.1 of arXiv:2310.17241v1, §3, p. 7, asks for a positively (n + 1)-expansive circle map failing positive n-expansivity for every integer n ≥ 1."
+        },
+        "dependencies": "Frozen Target.lean imports Mathlib support for AddCircle, Set.encard and iteration. The pinned TrureTuring circle theorem is used by the separate Solution.lean adapter.",
+        "domains": "The circle is R/Z with the quotient metric. Levels are positive integers represented by guarded naturals, times are naturals including zero, radii are positive reals, and centers range over all circle points.",
+        "evidence": {
+          "audit_sha256": "9bc246f0d878bd7b635ca7fbb7934e5a93fcb4ba2aa6b0e26a271ee8e06aa245",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1f44e3c105fbf80bd72bf7785dd22116495c3ced3bbba68cdadf3d7e5a1e8a85"
+        },
+        "nonvacuity": "The circle is nonempty and the center belongs to its own Bowen set at any positive radius. The source gives expanding power maps as examples of ordinary positive expansivity.",
+        "preparer": "site-publication-62fa6fca08a1c4b718060e96524955367b5fd3f5",
+        "reviewer": "site-review-sgpaq6PjajH3c-yixgkMo1o8L67CZNVvK5KSUSUn9UA",
+        "source_sha256": "c0480e923200f4bead2635db99d946bcd2cc5582c282db6fe7c66964cc530365",
+        "target_digest": "5a3ca0b9e47d3bab481601e6b5534443a0c9ca83d2a661150d4a219193fc994c"
+      },
       "source": {
         "authors": [
           "Silvère Gangloff",
@@ -36,7 +60,7 @@
         "revision": "62fa6fca08a1c4b718060e96524955367b5fd3f5",
         "sha256": "c0480e923200f4bead2635db99d946bcd2cc5582c282db6fe7c66964cc530365"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5a3ca0b9e47d3bab481601e6b5534443a0c9ca83d2a661150d4a219193fc994c"
     }
   }
